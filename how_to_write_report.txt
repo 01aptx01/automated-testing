@@ -1,0 +1,169 @@
+(Example)BUG 1: Login
+Title:
+[Login] Valid user cannot login on first attempt
+
+Environment:
+- UAT
+- Chrome 121
+- Windows 11
+
+Precondition:
+- User account is active
+
+Steps to Reproduce:
+1. Open Login page
+2. Input valid username and password
+3. Click Login
+
+Expected Result:
+- User should be logged in successfully
+
+Actual Result:
+- System displays "Invalid credentials" message
+- User can login successfully on second attempt
+
+Severity:
+High
+
+Priority:
+P1
+
+Impact:
+- Users may assume account is locked
+- Increases call center load
+
+Attachment:
+- Screenshot_error.png
+
+
+----------------
+
+(Example)BUG 2: API
+Title:
+[Transfer API] Balance deducted twice when request is retried
+
+Environment:
+- UAT
+- API version v1.2
+
+Precondition:
+- User balance ≥ transfer amount
+
+Steps to Reproduce:
+1. Send POST /transfer request
+2. Network timeout occurs
+3. Retry same request
+
+Expected Result:
+- Transfer should be processed once
+
+Actual Result:
+- Balance is deducted twice
+
+Severity:
+Critical
+
+Priority:
+P1 (Block Release)
+
+Impact:
+- Financial loss
+- Regulatory risk
+
+Attachment:
+- Request/Response log
+
+
+----------------
+
+BUG 3: Transaction History
+Title:
+[Transaction History] Latest transfer transaction not displayed on Mobile App after successful transfer
+
+Environment:
+- UAT
+- Android 14
+- App Version 3.2.1
+- User Type: Retail Customer
+
+Precondition:
+- User account is active
+- User has sufficient balance for transfer
+
+Steps to Reproduce:
+1. Login to Mobile Banking Application
+2. Perform a successful fund transfer amount 5,000 THB
+3. Navigate to Transaction History page
+
+Expected Result:
+- Latest transfer transaction should be displayed in Transaction History immediately after transfer
+
+Actual Result:
+- Latest transfer transaction is not displayed in Transaction History
+- Issue persists even after closing and reopening the application
+
+Severity:
+High
+
+Priority:
+P1
+
+Impact:
+- Users may assume transfer failed and perform duplicate transactions
+- Increased customer support inquiries
+- Inconsistent transaction information across channels (Mobile vs Web)
+
+Attachment:
+- Log
+- Screenshot
+
+
+----------------
+
+BUG 4: Fund Transfer
+Title:
+[Fund Transfer] A fund transfer of 10,000 THB status is shown as Pending but the remaining balance was deducted immediately.
+
+Environment:
+- UAT
+- iOS 17
+- App Version 4.0.0
+- User Type: Retail Customer
+
+Precondition:
+- User account is active
+- User balance = 50,000 Baht
+
+Steps to Reproduce:
+1. Login to Mobile Banking Application
+2. Perform a fund transfer of 10,000 THB
+3. Observe transfer status as Pending
+4. Observe remaining balance
+5. Wait for 30 minutes until transfer status changes to Failed
+6. Observe remaining balance
+
+Expected Result:
+- Balance should not be deducted while transfer is Pending
+- If transfer fails, deducted amount should be refunded automatically
+
+Actual Result:
+- Balance is deducted immediately while transfer status is Pending
+- After transfer status changes to Failed, balance is not refunded
+- User cannot perform another transfer due to insufficient balance
+
+Severity:
+Critical
+
+Priority:
+P1 (Block Release)
+
+Impact:
+- Customer funds are deducted but not refunded when transfer fails
+- Users may retry transfer, leading to duplicate transaction attempts
+- Users may be unable to perform further transactions due to insufficient balance
+- Increased customer support and complaint cases
+- High financial and regulatory risk if issue occurs in production
+
+Attachment:
+- Log
+- Screenshot
