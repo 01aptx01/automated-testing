@@ -1,6 +1,6 @@
 # 🤖 Automated Testing Practice
 
-**TL;DR:** คลังรวมสคริปต์ฝึกหัด Automated Testing ที่เน้นโครงสร้างโปรเจกต์เป็นระเบียบ  
+คลังรวมสคริปต์ฝึกหัด Automated Testing ที่เน้นโครงสร้างโปรเจกต์เป็นระเบียบ  
 และใช้มาตรฐานการจัดการ Version Control (Git) เพื่อเตรียมความพร้อมสู่สายงาน  
 **QA Engineer / Automation Engineer**
 
